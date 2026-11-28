@@ -23,7 +23,7 @@ jobs:
         run: |
           BINARY=$(swift build -c release --arch ${{ matrix.arch }} --show-bin-path)/bennie
           strip "$BINARY"
-          tar -czf "$BENNIE_VERSION".tar.gz "$BINARY"
+          tar -czf "$BENNIE_VERSION".tar.gz -C "$(dirname "$BINARY")" bennie
       - name: Upload to release
         env:
           GH_TOKEN: ${{ github.token }}
